@@ -57,7 +57,7 @@
     line-height: 0;
     box-shadow: 0 2px 6px rgba(0,0,0,0.22);
   }
-  .brand-logo svg {
+  .brand-logo img {
     height: 36px;
     width: auto;
     display: block;
@@ -427,6 +427,96 @@
     display: flex;
     justify-content: space-between;
   }
+
+  /* Tutorial Modal */
+  .tutorial-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 31, 58, 0.72);
+    backdrop-filter: blur(2px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1000;
+  }
+  .tutorial-overlay.open {
+    display: flex;
+  }
+  .tutorial-card {
+    background: #fff;
+    border-radius: 8px;
+    border-top: 4px solid var(--slg-blue);
+    max-width: 520px;
+    width: 100%;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+  }
+  .tutorial-header {
+    padding: 14px 18px;
+    background: #F8FAFC;
+    border-bottom: 1px solid var(--slg-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tutorial-step-badge {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--slg-blue);
+    background: var(--slg-blue-light);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .tutorial-body {
+    padding: 18px;
+  }
+  .tutorial-body h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--slg-navy);
+    margin-bottom: 8px;
+  }
+  .tutorial-body p {
+    font-size: 13.5px;
+    color: var(--slg-slate);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .tutorial-tip {
+    background: #F1F5F9;
+    border-left: 3px solid var(--slg-blue);
+    padding: 8px 12px;
+    font-size: 12.5px;
+    color: var(--slg-navy);
+    border-radius: 0 4px 4px 0;
+  }
+  .tutorial-footer {
+    padding: 12px 18px;
+    background: #F8FAFC;
+    border-top: 1px solid var(--slg-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .tutorial-dots {
+    display: flex;
+    gap: 6px;
+  }
+  .tutorial-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #CBD5E1;
+  }
+  .tutorial-dot.active {
+    background: var(--slg-blue);
+    width: 20px;
+    border-radius: 4px;
+  }
 </style>
 </head>
 <body>
@@ -434,13 +524,24 @@
 <header>
   <div class="brand">
     <div class="brand-logo" aria-label="SLG Lighting">
-      <svg viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SLG Lighting Logo">
-        <g id="slgSunburst" transform="translate(58, 56)"></g>
-        <text x="122" y="72" font-family="Barlow, Arial, sans-serif" font-weight="800" font-size="68" letter-spacing="-1" fill="#0072CE">SLG</text>
-        <text x="125" y="99" font-family="Barlow, Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="7.5" fill="#0072CE">LIGHTING</text>
-        <circle cx="337" cy="27" r="9.5" fill="none" stroke="#0072CE" stroke-width="2.2" />
-        <text x="337" y="31" font-family="Barlow, Arial, sans-serif" font-weight="700" font-size="11.5" text-anchor="middle" fill="#0072CE">R</text>
-      </svg>
+      <img src="SLG-Logo-FC-CMYK.png" alt="SLG Lighting" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+      <span style="display:none;align-items:center;gap:7px;padding:1px 2px;">
+        <svg viewBox="0 0 60 60" width="32" height="32" aria-hidden="true">
+          <path d="M5,26 A25,25 0 0,1 55,26 L38,26 A8,8 0 0,0 22,26 Z" fill="#6BB33F"/>
+          <path d="M5,34 A25,25 0 0,0 55,34 L38,34 A8,8 0 0,1 22,34 Z" fill="#0072CE"/>
+          <g stroke="#fff" stroke-width="1.8">
+            <line x1="30" y1="5" x2="30" y2="21"/><line x1="20" y1="7" x2="25" y2="22"/>
+            <line x1="40" y1="7" x2="35" y2="22"/><line x1="12" y1="13" x2="22" y2="24"/>
+            <line x1="48" y1="13" x2="38" y2="24"/><line x1="30" y1="39" x2="30" y2="55"/>
+            <line x1="25" y1="38" x2="20" y2="53"/><line x1="35" y1="38" x2="40" y2="53"/>
+            <line x1="22" y1="36" x2="12" y2="47"/><line x1="38" y1="36" x2="48" y2="47"/>
+          </g>
+        </svg>
+        <span style="line-height:0.92;display:inline-flex;flex-direction:column;">
+          <span style="font-weight:900;font-size:20px;letter-spacing:0.04em;color:#0072CE;">SLG<sup style="font-size:8px;font-weight:700;">®</sup></span>
+          <span style="font-weight:800;font-size:8.5px;letter-spacing:0.22em;color:#0072CE;">LIGHTING</span>
+        </span>
+      </span>
     </div>
     <div class="brand-title">
       <h1>SCL G2 — Scalable Cove Lighting Configurator</h1>
@@ -448,6 +549,7 @@
     </div>
   </div>
   <div class="header-actions">
+    <button class="btn btn-outline" onclick="openTutorial()">? Tutorial</button>
     <button class="btn btn-outline" onclick="exportCSV()">Export CSV</button>
     <button class="btn btn-primary" onclick="printSpecSheet()">Export Spec Sheet PDF</button>
   </div>
@@ -462,6 +564,26 @@
         <div class="field">
           <label>Project Name</label>
           <input type="text" id="projName" value="Lobby Perimeter Cove" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Contact Name</label>
+            <input type="text" id="contactName" placeholder="Full Name" />
+          </div>
+          <div class="field">
+            <label>Fixture Type</label>
+            <input type="text" id="fixtureType" placeholder="e.g., F1" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Email</label>
+            <input type="email" id="contactEmail" placeholder="name@company.com" />
+          </div>
+          <div class="field">
+            <label>Contact Number</label>
+            <input type="tel" id="contactPhone" placeholder="(555) 123-4567" />
+          </div>
         </div>
         <div class="field-row">
           <div class="field">
@@ -642,13 +764,24 @@
       </div>
       <div style="text-align:right;font-size:11px;color:#475569;">
         <div style="display:inline-block;background:#fff;border:1px solid #CBD5E1;padding:4px 8px;border-radius:4px;margin-bottom:4px;">
-          <svg viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg" style="height:34px;width:auto;display:block;">
-            <g class="slg-sunburst-clone" transform="translate(58, 56)"></g>
-            <text x="122" y="72" font-family="Barlow, Arial, sans-serif" font-weight="800" font-size="68" letter-spacing="-1" fill="#0072CE">SLG</text>
-            <text x="125" y="99" font-family="Barlow, Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="7.5" fill="#0072CE">LIGHTING</text>
-            <circle cx="337" cy="27" r="9.5" fill="none" stroke="#0072CE" stroke-width="2.2" />
-            <text x="337" y="31" font-family="Barlow, Arial, sans-serif" font-weight="700" font-size="11.5" text-anchor="middle" fill="#0072CE">R</text>
-          </svg>
+          <img src="SLG-Logo-FC-CMYK.png" alt="SLG Lighting" style="height:34px;width:auto;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+          <span style="display:none;align-items:center;gap:6px;">
+            <svg viewBox="0 0 60 60" width="28" height="28" aria-hidden="true">
+              <path d="M5,26 A25,25 0 0,1 55,26 L38,26 A8,8 0 0,0 22,26 Z" fill="#6BB33F"/>
+              <path d="M5,34 A25,25 0 0,0 55,34 L38,34 A8,8 0 0,1 22,34 Z" fill="#0072CE"/>
+              <g stroke="#fff" stroke-width="1.8">
+                <line x1="30" y1="5" x2="30" y2="21"/><line x1="20" y1="7" x2="25" y2="22"/>
+                <line x1="40" y1="7" x2="35" y2="22"/><line x1="12" y1="13" x2="22" y2="24"/>
+                <line x1="48" y1="13" x2="38" y2="24"/><line x1="30" y1="39" x2="30" y2="55"/>
+                <line x1="25" y1="38" x2="20" y2="53"/><line x1="35" y1="38" x2="40" y2="53"/>
+                <line x1="22" y1="36" x2="12" y2="47"/><line x1="38" y1="36" x2="48" y2="47"/>
+              </g>
+            </svg>
+            <span style="line-height:0.92;display:inline-flex;flex-direction:column;text-align:left;">
+              <span style="font-weight:900;font-size:17px;letter-spacing:0.04em;color:#0072CE;">SLG<sup style="font-size:7px;font-weight:700;">®</sup></span>
+              <span style="font-weight:800;font-size:7.5px;letter-spacing:0.22em;color:#0072CE;">LIGHTING</span>
+            </span>
+          </span>
         </div>
         <div>11325 Cash Road, Suite #100</div>
         <div>Houston, TX 77477 · www.slgus.com</div>
@@ -701,28 +834,93 @@
   </div>
 </div>
 
+<!-- STEP-BY-STEP TUTORIAL MODAL -->
+<div id="tutorialOverlay" class="tutorial-overlay" onclick="if(event.target === this) closeTutorial()">
+  <div class="tutorial-card" role="dialog" aria-modal="true" aria-labelledby="tutTitle">
+    <div class="tutorial-header">
+      <span class="tutorial-step-badge" id="tutStepBadge">Step 1 of 6</span>
+      <button class="btn btn-secondary btn-sm" onclick="closeTutorial()">Close ×</button>
+    </div>
+    <div class="tutorial-body">
+      <h3 id="tutTitle"></h3>
+      <p id="tutText"></p>
+      <div class="tutorial-tip" id="tutTip"></div>
+    </div>
+    <div class="tutorial-footer">
+      <button class="btn btn-secondary btn-sm" id="tutPrevBtn" onclick="stepTutorial(-1)">← Back</button>
+      <div class="tutorial-dots" id="tutDots"></div>
+      <button class="btn btn-primary btn-sm" id="tutNextBtn" onclick="stepTutorial(1)">Next →</button>
+    </div>
+  </div>
+</div>
+
 <script>
-  function populateSlgSunbursts() {
-    const rayCount = 34;
-    const innerR = 16;
-    const outerR = 49;
-    let parts = [];
-    for (let i = 0; i < rayCount; i++) {
-      const a0 = (i / rayCount) * Math.PI * 2;
-      const aMid = ((i + 0.5) / rayCount) * Math.PI * 2;
-      const a1 = ((i + 1) / rayCount) * Math.PI * 2;
-      const x0 = Math.cos(a0) * innerR, y0 = Math.sin(a0) * innerR;
-      const x1 = Math.cos(aMid) * outerR, y1 = Math.sin(aMid) * outerR;
-      const x2 = Math.cos(a1) * innerR, y2 = Math.sin(a1) * innerR;
-      const deg = ((aMid * 180) / Math.PI + 360) % 360;
-      const fill = (deg >= 195 || deg <= 18) ? '#6FB43F' : '#0072CE';
-      parts.push(`<polygon points="${x0.toFixed(1)},${y0.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}" fill="${fill}" />`);
+  const TUTORIAL_STEPS = [
+    {
+      title: 'Welcome to the SCL G2 Configurator',
+      text: 'This tool helps you lay out Scalable Cove Lighting (SCL G2) runs, verify electrical limits, swap corner hardware, and generate a submittal-ready Bill of Materials (BOM).',
+      tip: 'Use the quick presets (13\' Low Example, L-Shape, 45° Cove Bend, or Straight 100\' Split) anytime to see how the configurator responds.'
+    },
+    {
+      title: '1. Project Settings & Output Mode',
+      text: 'Set your Project Name, Output Setting (High, Medium, or Low), CCT, Mounting Hardware, and Power Feed Type in the top-left card.',
+      tip: 'Important rule: The 1\' light bar (SCL 1L8 G2 FSK) is High Output only. On Medium or Low, the configurator skips the 1\' bar and substitutes a 12" jumper (SCL-G2-EC12) with a warning banner.'
+    },
+    {
+      title: '2. Light Runs & Bend Angles',
+      text: 'Add as many straight runs as your cove requires using "+ Add Run". Between each run, choose a corner bend angle: 90° Right, 90° Left, 45° Right, 45° Left, or Straight (0°).',
+      tip: 'The blueprint automatically scales and rotates to fit your exact layout geometry.'
+    },
+    {
+      title: '3. Clickable Corner Nodes (C1, C2…)',
+      text: 'Every bend creates an interactive corner node directly on the blueprint canvas (and a matching dropdown in the sidebar).',
+      tip: 'Click any C1, C2… circle to swap between the default 6" jumper (SCL-G2-EC6), longer jumpers (12"–72"), or the 1\'×1\' Adjustable Corner Light Bar (SCL AL L15 G2 FSK, fixed 12W / 1,500 lm).'
+    },
+    {
+      title: '4. Power-Feed Split Logic & Warnings',
+      text: 'The configurator tracks the 96\' maximum recommended run length and bar-count series limits across your layout.',
+      tip: 'If a continuous run exceeds a limit, a red SPLIT FEED marker appears on the blueprint and an extra power feed is automatically added to your BOM.'
+    },
+    {
+      title: '5. Grouped BOM & Spec-Sheet Export',
+      text: 'Your Bill of Materials is automatically organized into Light Bars & Corner Luminaires, Couplers/Joiners & Jumpers, Power Feeds, and Mounting Hardware.',
+      tip: 'Included flat surface clips appear with their count and description but no part number. Click "Export CSV" for spreadsheets or "Export Spec Sheet PDF" for a printable SLG Lighting submittal.'
     }
-    parts.push(`<line x1="-52" y1="-14" x2="52" y2="18" stroke="#FFFFFF" stroke-width="5.5" />`);
-    const svgMarkup = parts.join('');
-    document.querySelectorAll('#slgSunburst, .slg-sunburst-clone').forEach(g => {
-      g.innerHTML = svgMarkup;
-    });
+  ];
+
+  let tutIdx = 0;
+
+  function openTutorial() {
+    tutIdx = 0;
+    renderTutorial();
+    document.getElementById('tutorialOverlay').classList.add('open');
+  }
+
+  function closeTutorial() {
+    document.getElementById('tutorialOverlay').classList.remove('open');
+  }
+
+  function stepTutorial(delta) {
+    tutIdx += delta;
+    if (tutIdx < 0) tutIdx = 0;
+    if (tutIdx >= TUTORIAL_STEPS.length) {
+      closeTutorial();
+      return;
+    }
+    renderTutorial();
+  }
+
+  function renderTutorial() {
+    const step = TUTORIAL_STEPS[tutIdx];
+    document.getElementById('tutStepBadge').textContent = `Step ${tutIdx + 1} of ${TUTORIAL_STEPS.length}`;
+    document.getElementById('tutTitle').textContent = step.title;
+    document.getElementById('tutText').textContent = step.text;
+    document.getElementById('tutTip').textContent = step.tip;
+    document.getElementById('tutPrevBtn').disabled = (tutIdx === 0);
+    document.getElementById('tutNextBtn').textContent = (tutIdx === TUTORIAL_STEPS.length - 1) ? 'Finish' : 'Next →';
+    document.getElementById('tutDots').innerHTML = TUTORIAL_STEPS.map((_, i) =>
+      `<span class="tutorial-dot ${i === tutIdx ? 'active' : ''}"></span>`
+    ).join('');
   }
 
   const BAR_SPECS = {
@@ -955,8 +1153,9 @@
     const bom = {};
     const addBom = (sku, desc, qty, cat, note = '') => {
       if (qty <= 0) return;
-      if (!bom[sku]) bom[sku] = { sku, desc, qty: 0, cat, note };
-      bom[sku].qty += qty;
+      const key = sku || `__NO_SKU__:${desc}`;
+      if (!bom[key]) bom[key] = { sku, desc, qty: 0, cat, note };
+      bom[key].qty += qty;
     };
 
     let totalTargetFeet = 0;
@@ -1067,7 +1266,7 @@
       });
     });
 
-    addBom('SCL-G2-CLIP SET', 'Flat Surface Mounting Clips (2 ct, included)', totalBars, 'Mounting', 'Ships with every bar');
+    addBom('', 'Flat Surface Mounting Clips (2 ct, included)', totalBars, 'Mounting', 'Ships with every bar');
     if (mountMode === 'deg45') addBom('SCL-G2-45DEG', '45° Surface Mounting Clips (2 ct)', totalBars, 'Mounting');
     if (mountMode === 'adj') addBom('SCL-G2-AD-BRACKET', '0°-180° Adjustable Surface Bracket (2 ct)', totalBars, 'Mounting');
     if (mountMode === 'pendant') {
@@ -1125,7 +1324,7 @@
       return `${headerRow}
         <tr>
           <td class="num"><strong>${b.qty}</strong></td>
-          <td><code>${b.sku}</code></td>
+          <td>${b.sku ? `<code>${b.sku}</code>` : ''}</td>
           <td>${b.desc}</td>
           <td><span class="tag tag-blue">${b.cat}</span></td>
         </tr>
@@ -1268,12 +1467,20 @@
   function printSpecSheet() {
     if (!lastCalc) return;
     const proj = document.getElementById('projName').value || 'Untitled Project';
+    const contactName = document.getElementById('contactName').value || '—';
+    const contactEmail = document.getElementById('contactEmail').value || '—';
+    const contactPhone = document.getElementById('contactPhone').value || '—';
+    const fixtureType = document.getElementById('fixtureType').value || '—';
     const today = new Date().toLocaleDateString();
 
     document.getElementById('printMeta').innerHTML = `
       <div><strong>Project:</strong> ${proj}</div>
-      <div><strong>Output / CCT:</strong> ${lastCalc.outputMode.toUpperCase()} · ${lastCalc.cct}</div>
+      <div><strong>Fixture Type:</strong> ${fixtureType}</div>
       <div><strong>Date:</strong> ${today}</div>
+      <div><strong>Contact:</strong> ${contactName}</div>
+      <div><strong>Email:</strong> ${contactEmail}</div>
+      <div><strong>Phone:</strong> ${contactPhone}</div>
+      <div><strong>Output / CCT:</strong> ${lastCalc.outputMode.toUpperCase()} · ${lastCalc.cct}</div>
     `;
 
     document.getElementById('printKpiTable').innerHTML = `
@@ -1311,7 +1518,7 @@
       return `${headerRow}
         <tr>
           <td class="num"><strong>${b.qty}</strong></td>
-          <td><code>${b.sku}</code></td>
+          <td>${b.sku ? `<code>${b.sku}</code>` : ''}</td>
           <td>${b.desc}</td>
           <td>${b.note || b.cat}</td>
         </tr>
@@ -1322,7 +1529,6 @@
   }
 
   window.addEventListener('DOMContentLoaded', () => {
-    populateSlgSunbursts();
     renderRuns();
     recalculate();
   });

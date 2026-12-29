@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SCL G2 — Scalable Cove Lighting Configurator | SLG Lighting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --slg-navy: #0B1F3A;
+    --slg-blue: #0072CE;
+    --slg-blue-light: #E8F3FC;
+    --slg-slate: #475569;
+    --slg-border: #CBD5E1;
+    --slg-bg: #F1F5F9;
+    --slg-surface: #FFFFFF;
+    --slg-amber: #D97706;
+    --slg-amber-bg: #FEF3C7;
+    --slg-red: #DC2626;
+    --slg-red-bg: #FEE2E2;
+    --slg-green: #059669;
+    --slg-green-bg: #D1FAE5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Barlow', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--slg-bg);
+    color: var(--slg-navy);
+    line-height: 1.4;
+  }
+
+  header {
+    background: var(--slg-navy);
+    color: #fff;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--slg-blue);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand-logo {
+    background: #fff;
+    color: var(--slg-navy);
+    padding: 4px 10px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    line-height: 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.22);
+  }
+  .brand-logo svg {
+    height: 36px;
+    width: auto;
+    display: block;
+  }
+  .brand-title h1 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .brand-title p {
+    font-size: 12px;
+    color: #94A3B8;
+  }
+  .header-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 8px 14px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary { background: var(--slg-blue); color: #fff; }
+  .btn-primary:hover { background: #005BA4; }
+  .btn-outline { background: transparent; color: #fff; border-color: rgba(255,255,255,0.35); }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); }
+  .btn-secondary { background: #fff; color: var(--slg-navy); border-color: var(--slg-border); }
+  .btn-secondary:hover { background: #F8FAFC; }
+  .btn-sm { padding: 4px 10px; font-size: 12px; }
+  .btn-danger { background: var(--slg-red-bg); color: var(--slg-red); border-color: #FCA5A5; }
+
+  .app-grid {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 16px;
+    padding: 16px 24px 32px;
+    max-width: 1560px;
+    margin: 0 auto;
+  }
+  @media (max-width: 1024px) {
+    .app-grid { grid-template-columns: 1fr; padding: 12px; }
+  }
+
+  .card {
+    background: var(--slg-surface);
+    border: 1px solid var(--slg-border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .card-header {
+    background: #F8FAFC;
+    border-bottom: 1px solid var(--slg-border);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card-header h2 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--slg-navy);
+  }
+  .card-body { padding: 14px 16px; }
+
+  .field { margin-bottom: 12px; }
+  .field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--slg-slate);
+    margin-bottom: 4px;
+  }
+  .field input, .field select {
+    width: 100%;
+    font-family: inherit;
+    font-size: 13px;
+    padding: 7px 10px;
+    border: 1px solid var(--slg-border);
+    border-radius: 4px;
+    color: var(--slg-navy);
+    background: #fff;
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .preset-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .run-item {
+    display: grid;
+    grid-template-columns: 44px 1fr 72px 30px;
+    gap: 8px;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid #E2E8F0;
+  }
+  .run-item:last-child { border-bottom: none; }
+  .run-bend-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px 8px 52px;
+    margin-bottom: 4px;
+    background: #F8FAFC;
+    border-left: 2px solid var(--slg-blue);
+    border-radius: 0 4px 4px 0;
+    font-size: 11.5px;
+  }
+  .run-bend-row label {
+    font-weight: 700;
+    color: var(--slg-slate);
+    white-space: nowrap;
+  }
+  .run-bend-row select {
+    font-family: inherit;
+    font-size: 12px;
+    padding: 4px 8px;
+    border: 1px solid var(--slg-border);
+    border-radius: 4px;
+    background: #fff;
+    color: var(--slg-navy);
+    font-weight: 600;
+  }
+  .run-badge {
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--slg-navy);
+    color: #fff;
+    text-align: center;
+    padding: 4px 0;
+    border-radius: 3px;
+  }
+
+  .alert {
+    padding: 10px 12px;
+    border-radius: 4px;
+    font-size: 12.5px;
+    margin-bottom: 10px;
+  }
+  .alert-amber {
+    background: var(--slg-amber-bg);
+    border: 1px solid #F59E0B;
+    color: #92400E;
+  }
+  .alert-red {
+    background: var(--slg-red-bg);
+    border: 1px solid #EF4444;
+    color: #991B1B;
+  }
+  .alert-blue {
+    background: var(--slg-blue-light);
+    border: 1px solid var(--slg-blue);
+    color: #075985;
+  }
+
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 700px) {
+    .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  }
+  .kpi {
+    background: #fff;
+    border: 1px solid var(--slg-border);
+    border-top: 3px solid var(--slg-blue);
+    border-radius: 5px;
+    padding: 12px 14px;
+  }
+  .kpi .kpi-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--slg-slate);
+  }
+  .kpi .kpi-val {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--slg-navy);
+    margin-top: 2px;
+  }
+  .kpi .kpi-sub {
+    font-size: 11.5px;
+    color: var(--slg-slate);
+  }
+
+  .canvas-wrap {
+    background: #0F172A;
+    border-radius: 4px;
+    padding: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .canvas-wrap svg {
+    width: 100%;
+    height: 380px;
+    display: block;
+    background-image:
+      linear-gradient(rgba(148,163,184,0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,163,184,0.12) 1px, transparent 1px);
+    background-size: 24px 24px;
+    border-radius: 3px;
+  }
+  .canvas-legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--slg-slate);
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .swatch { width: 14px; height: 8px; border-radius: 2px; display: inline-block; }
+
+  .corner-node { cursor: pointer; }
+  .corner-node:hover circle { stroke: #38BDF8; stroke-width: 3; }
+
+  #cornerPopover {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 280px;
+    background: #fff;
+    border: 2px solid var(--slg-blue);
+    border-radius: 6px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+    padding: 12px;
+    display: none;
+    z-index: 20;
+  }
+  #cornerPopover h3 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  th, td {
+    padding: 7px 10px;
+    text-align: left;
+    border-bottom: 1px solid #E2E8F0;
+  }
+  th {
+    background: #F8FAFC;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--slg-slate);
+  }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.bom-cat-row td {
+    background: #E2E8F0;
+    color: var(--slg-navy);
+    font-weight: 800;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 6px 10px;
+    border-top: 1px solid #CBD5E1;
+    border-bottom: 1px solid #CBD5E1;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    background: #F1F5F9;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 3px;
+    text-transform: uppercase;
+  }
+  .tag-warn { background: var(--slg-amber-bg); color: #92400E; }
+  .tag-split { background: var(--slg-red-bg); color: #991B1B; }
+  .tag-ok { background: var(--slg-green-bg); color: #065F46; }
+  .tag-blue { background: var(--slg-blue-light); color: #075985; }
+
+  #specSheetPrint { display: none; }
+  @media print {
+    body { background: #fff; }
+    header, .app-grid { display: none !important; }
+    #specSheetPrint { display: block !important; padding: 0; }
+    @page { margin: 0.45in; size: letter portrait; }
+  }
+  .spec-page {
+    font-family: 'Barlow', sans-serif;
+    color: #0B1F3A;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  .spec-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 3px solid #0B1F3A;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .spec-header .left h1 { font-size: 22px; font-weight: 800; color: #0B1F3A; }
+  .spec-header .left p { font-size: 12px; color: #0072CE; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  .spec-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background: #F1F5F9;
+    padding: 10px 12px;
+    border-left: 4px solid #0072CE;
+    font-size: 12px;
+    margin-bottom: 14px;
+  }
+  .spec-section-title {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #fff;
+    background: #0B1F3A;
+    padding: 5px 10px;
+    margin: 14px 0 8px;
+  }
+  .spec-footer {
+    margin-top: 20px;
+    padding-top: 8px;
+    border-top: 1px solid #CBD5E1;
+    font-size: 10px;
+    color: #64748B;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-logo" aria-label="SLG Lighting">
+      <svg viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SLG Lighting Logo">
+        <g id="slgSunburst" transform="translate(58, 56)"></g>
+        <text x="122" y="72" font-family="Barlow, Arial, sans-serif" font-weight="800" font-size="68" letter-spacing="-1" fill="#0072CE">SLG</text>
+        <text x="125" y="99" font-family="Barlow, Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="7.5" fill="#0072CE">LIGHTING</text>
+        <circle cx="337" cy="27" r="9.5" fill="none" stroke="#0072CE" stroke-width="2.2" />
+        <text x="337" y="31" font-family="Barlow, Arial, sans-serif" font-weight="700" font-size="11.5" text-anchor="middle" fill="#0072CE">R</text>
+      </svg>
+    </div>
+    <div class="brand-title">
+      <h1>SCL G2 — Scalable Cove Lighting Configurator</h1>
+      <p>Interactive Layout, Power-Feed Logic &amp; Spec-Sheet BOM Generator</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-outline" onclick="exportCSV()">Export CSV</button>
+    <button class="btn btn-primary" onclick="printSpecSheet()">Export Spec Sheet PDF</button>
+  </div>
+</header>
+
+<div class="app-grid">
+  <!-- LEFT SIDEBAR -->
+  <div>
+    <div class="card">
+      <div class="card-header"><h2>Project Settings</h2></div>
+      <div class="card-body">
+        <div class="field">
+          <label>Project Name</label>
+          <input type="text" id="projName" value="Lobby Perimeter Cove" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Output Setting</label>
+            <select id="outputMode" onchange="recalculate()">
+              <option value="high">High (750 lm/ft · 6 W/ft)</option>
+              <option value="med">Medium (562 lm/ft · 4.5 W/ft)</option>
+              <option value="low" selected>Low (375 lm/ft · 3 W/ft)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>CCT (Selectable)</label>
+            <select id="cctMode" onchange="recalculate()">
+              <option>2700K</option>
+              <option selected>3000K</option>
+              <option>3500K</option>
+              <option>4000K</option>
+              <option>5000K</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Mounting Hardware</label>
+            <select id="mountMode" onchange="recalculate()">
+              <option value="flat">Flat Surface Clips (Included)</option>
+              <option value="deg45">45° Clips (SCL-G2-45DEG)</option>
+              <option value="adj">Adjustable Bracket (SCL-G2-AD-BRACKET)</option>
+              <option value="pendant">Suspended Pendant (SC6 + SP-BRACKET)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Power Feed Type</label>
+            <select id="feedType" onchange="recalculate()">
+              <option value="SCL-G2-SWC7">7" Straight Power-In (SWC7)</option>
+              <option value="SCL-G2-LWC7">7" L90° Power-In (LWC7)</option>
+              <option value="SCL-G2-PC48">48" 3-Prong Plug (PC48)</option>
+              <option value="SCL-G2-JBOX">Surface J-Box (JBOX)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Light Runs &amp; Bend Angles</h2>
+        <button class="btn btn-secondary btn-sm" onclick="addRun()">+ Add Run</button>
+      </div>
+      <div class="card-body">
+        <div class="preset-bar">
+          <button class="btn btn-secondary btn-sm" onclick="loadPreset('ex13')">13' Low Example</button>
+          <button class="btn btn-secondary btn-sm" onclick="loadPreset('lshape')">L-Shape (20'×15')</button>
+          <button class="btn btn-secondary btn-sm" onclick="loadPreset('cove45')">45° Cove Bend</button>
+          <button class="btn btn-secondary btn-sm" onclick="loadPreset('split100')">Straight 100' Split</button>
+        </div>
+        <div id="runsContainer"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2>Corner / Connection Points</h2></div>
+      <div class="card-body" id="cornersSidebar">
+        <p style="font-size:12px;color:#64748B;">Add 2+ runs to configure corner jumpers or swap in the 1'×1' adjustable corner bar.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT MAIN PANEL -->
+  <div>
+    <div id="alertsArea"></div>
+
+    <div class="kpi-strip">
+      <div class="kpi">
+        <div class="kpi-label">Total Illuminated</div>
+        <div class="kpi-val" id="kpiFeet">0'</div>
+        <div class="kpi-sub" id="kpiTargetFeet">Target: 0'</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Total Wattage</div>
+        <div class="kpi-val" id="kpiWatts">0 W</div>
+        <div class="kpi-sub" id="kpiOutputLabel">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Total Lumen Output</div>
+        <div class="kpi-val" id="kpiLumens">0 lm</div>
+        <div class="kpi-sub">80+ CRI · 110° Beam</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Power Feeds Req.</div>
+        <div class="kpi-val" id="kpiFeeds">1</div>
+        <div class="kpi-sub">Max 96' / bar-count limit</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Interactive Layout Blueprint</h2>
+        <span style="font-size:11.5px;color:#64748B;">Click any corner node (C1, C2…) to swap jumper or 1'×1' adjustable bar</span>
+      </div>
+      <div class="card-body">
+        <div class="canvas-wrap">
+          <svg id="layoutSvg" viewBox="0 0 840 380"></svg>
+          <div id="cornerPopover">
+            <h3>
+              <span id="popTitle">Corner C1</span>
+              <button class="btn btn-secondary btn-sm" onclick="closePopover()">×</button>
+            </h3>
+            <div class="field" style="margin-bottom:8px;">
+              <label>Connection Hardware</label>
+              <select id="popSelect" onchange="updateCornerFromPopover()"></select>
+            </div>
+            <p style="font-size:11px;color:#475569;" id="popHint"></p>
+          </div>
+        </div>
+        <div class="canvas-legend">
+          <div class="legend-item"><span class="swatch" style="background:#38BDF8;"></span> 4' Bar</div>
+          <div class="legend-item"><span class="swatch" style="background:#60A5FA;"></span> 3' Bar</div>
+          <div class="legend-item"><span class="swatch" style="background:#A78BFA;"></span> 2' Bar</div>
+          <div class="legend-item"><span class="swatch" style="background:#FBBF24;"></span> 1' Bar (High Only)</div>
+          <div class="legend-item"><span class="swatch" style="background:#34D399;"></span> 1'×1' Adj. Corner (Fixed)</div>
+          <div class="legend-item"><span class="swatch" style="background:#F87171;"></span> Power Feed / Line-In Split</div>
+          <div class="legend-item"><span class="swatch" style="background:#94A3B8;height:3px;"></span> Jumper Cable</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2>Run-by-Run Breakdown</h2></div>
+      <div class="card-body" style="padding:0;overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Run</th>
+              <th class="num">Target</th>
+              <th>Packed Bars</th>
+              <th class="num">Covered</th>
+              <th class="num">Gap / Note</th>
+              <th class="num">Watts</th>
+              <th class="num">Lumens</th>
+              <th class="num">Feeds</th>
+            </tr>
+          </thead>
+          <tbody id="runTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Bill of Materials (BOM) — Grouped</h2>
+        <button class="btn btn-secondary btn-sm" onclick="printSpecSheet()">Print / Save Spec Sheet PDF</button>
+      </div>
+      <div class="card-body" style="padding:0;overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th class="num" style="width:60px;">Qty</th>
+              <th>Catalog Number</th>
+              <th>Description</th>
+              <th>Category</th>
+            </tr>
+          </thead>
+          <tbody id="bomTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRINTABLE SPEC SHEET FORMAT -->
+<div id="specSheetPrint">
+  <div class="spec-page">
+    <div class="spec-header">
+      <div class="left">
+        <p>SLG Lighting · Custom Project Submittal</p>
+        <h1>SCL G2 — Scalable Cove Lighting System</h1>
+      </div>
+      <div style="text-align:right;font-size:11px;color:#475569;">
+        <div style="display:inline-block;background:#fff;border:1px solid #CBD5E1;padding:4px 8px;border-radius:4px;margin-bottom:4px;">
+          <svg viewBox="0 0 360 112" xmlns="http://www.w3.org/2000/svg" style="height:34px;width:auto;display:block;">
+            <g class="slg-sunburst-clone" transform="translate(58, 56)"></g>
+            <text x="122" y="72" font-family="Barlow, Arial, sans-serif" font-weight="800" font-size="68" letter-spacing="-1" fill="#0072CE">SLG</text>
+            <text x="125" y="99" font-family="Barlow, Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="7.5" fill="#0072CE">LIGHTING</text>
+            <circle cx="337" cy="27" r="9.5" fill="none" stroke="#0072CE" stroke-width="2.2" />
+            <text x="337" y="31" font-family="Barlow, Arial, sans-serif" font-weight="700" font-size="11.5" text-anchor="middle" fill="#0072CE">R</text>
+          </svg>
+        </div>
+        <div>11325 Cash Road, Suite #100</div>
+        <div>Houston, TX 77477 · www.slgus.com</div>
+      </div>
+    </div>
+
+    <div class="spec-meta" id="printMeta"></div>
+
+    <div class="spec-section-title">System Overview &amp; Electrical Summary</div>
+    <table id="printKpiTable" style="margin-bottom:10px;"></table>
+
+    <div id="printAlerts"></div>
+
+    <div class="spec-section-title">Layout Diagram</div>
+    <div style="border:1px solid #CBD5E1;background:#0F172A;padding:10px;border-radius:3px;margin-bottom:10px;" id="printSvgWrap"></div>
+
+    <div class="spec-section-title">Run-by-Run Performance Schedule</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Run</th>
+          <th class="num">Target</th>
+          <th>Configuration</th>
+          <th class="num">Illuminated</th>
+          <th class="num">Watts</th>
+          <th class="num">Lumens</th>
+          <th class="num">Feeds</th>
+        </tr>
+      </thead>
+      <tbody id="printRunBody"></tbody>
+    </table>
+
+    <div class="spec-section-title">Bill of Materials (Ordering Schedule)</div>
+    <table>
+      <thead>
+        <tr>
+          <th class="num" style="width:55px;">Qty</th>
+          <th>Catalog Number</th>
+          <th>Description</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody id="printBomBody"></tbody>
+    </table>
+
+    <div class="spec-footer">
+      <span>SCL G2 Configurator Submittal · Reference SCLG2.26.01</span>
+      <span>120–277V · Universal Dimming (0-10V, TRIAC/ELV) · 5-Year Limited Warranty</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  function populateSlgSunbursts() {
+    const rayCount = 34;
+    const innerR = 16;
+    const outerR = 49;
+    let parts = [];
+    for (let i = 0; i < rayCount; i++) {
+      const a0 = (i / rayCount) * Math.PI * 2;
+      const aMid = ((i + 0.5) / rayCount) * Math.PI * 2;
+      const a1 = ((i + 1) / rayCount) * Math.PI * 2;
+      const x0 = Math.cos(a0) * innerR, y0 = Math.sin(a0) * innerR;
+      const x1 = Math.cos(aMid) * outerR, y1 = Math.sin(aMid) * outerR;
+      const x2 = Math.cos(a1) * innerR, y2 = Math.sin(a1) * innerR;
+      const deg = ((aMid * 180) / Math.PI + 360) % 360;
+      const fill = (deg >= 195 || deg <= 18) ? '#6FB43F' : '#0072CE';
+      parts.push(`<polygon points="${x0.toFixed(1)},${y0.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}" fill="${fill}" />`);
+    }
+    parts.push(`<line x1="-52" y1="-14" x2="52" y2="18" stroke="#FFFFFF" stroke-width="5.5" />`);
+    const svgMarkup = parts.join('');
+    document.querySelectorAll('#slgSunburst, .slg-sunburst-clone').forEach(g => {
+      g.innerHTML = svgMarkup;
+    });
+  }
+
+  const BAR_SPECS = {
+    4: { sku: 'SCL 4 LS30 G2 FSK', name: "4' Light Bar", watts: { high: 24, med: 18, low: 12 }, lumens: { high: 3000, med: 2250, low: 1500 }, maxBars: 24, color: '#38BDF8' },
+    3: { sku: 'SCL 3 LS23 G2 FSK', name: "3' Light Bar", watts: { high: 18, med: 13.5, low: 9 }, lumens: { high: 2250, med: 1690, low: 1125 }, maxBars: 28, color: '#60A5FA' },
+    2: { sku: 'SCL 2 LS15 G2 FSK', name: "2' Light Bar", watts: { high: 12, med: 9, low: 6 }, lumens: { high: 1500, med: 1125, low: 750 }, maxBars: 38, color: '#A78BFA' },
+    1: { sku: 'SCL 1L8 G2 FSK',   name: "1' Light Bar (High Output Only)", watts: { high: 6 }, lumens: { high: 750 }, maxBars: 44, color: '#FBBF24' },
+  };
+
+  const CORNER_OPTIONS = [
+    { id: 'SCL-G2-EC6',  label: '6" Jumper Cable (Default)',  type: 'jumper', sku: 'SCL-G2-EC6',  watts: 0,  lumens: 0 },
+    { id: 'SCL-G2-EC12', label: '12" Jumper Cable',           type: 'jumper', sku: 'SCL-G2-EC12', watts: 0,  lumens: 0 },
+    { id: 'SCL-G2-EC24', label: '24" Jumper Cable',           type: 'jumper', sku: 'SCL-G2-EC24', watts: 0,  lumens: 0 },
+    { id: 'SCL-G2-EC36', label: '36" Jumper Cable',           type: 'jumper', sku: 'SCL-G2-EC36', watts: 0,  lumens: 0 },
+    { id: 'SCL-G2-EC48', label: '48" Jumper Cable',           type: 'jumper', sku: 'SCL-G2-EC48', watts: 0,  lumens: 0 },
+    { id: 'SCL-G2-EC72', label: '72" Jumper Cable',           type: 'jumper', sku: 'SCL-G2-EC72', watts: 0,  lumens: 0 },
+    { id: 'SCL-AL-L15',  label: "1'×1' Adj. Corner Bar (Fixed 12W / 1,500 lm)", type: 'corner_bar', sku: 'SCL AL L15 G2 FSK', watts: 12, lumens: 1500 }
+  ];
+
+  const FEED_LABELS = {
+    'SCL-G2-SWC7': '7" Power-In Cable, SJT, 5-Core, 18AWG',
+    'SCL-G2-LWC7': '7" Power-In Cable, L90° SJT, 5-Core, 18AWG',
+    'SCL-G2-PC48': '48" 3-Prong Plug Power-In Cable',
+    'SCL-G2-JBOX': 'Surface J-Box with Quick Connector',
+  };
+
+  const BEND_OPTIONS = [
+    { value: 'right90', label: '90° Right', deltaDeg: 90 },
+    { value: 'left90',  label: '90° Left',  deltaDeg: -90 },
+    { value: 'right45', label: '45° Right', deltaDeg: 45 },
+    { value: 'left45',  label: '45° Left',  deltaDeg: -45 },
+    { value: 'straight', label: 'Straight (0°)', deltaDeg: 0 },
+  ];
+
+  const BOM_CATEGORY_ORDER = [
+    'Light Bar',
+    'Corner Bar',
+    'Linking',
+    'Corner Jumper',
+    'Power Feed',
+    'Mounting',
+    'Controls / EM'
+  ];
+
+  const BOM_GROUP_HEADERS = {
+    'Light Bar': '1. Light Bars & Corner Luminaires',
+    'Corner Bar': '1. Light Bars & Corner Luminaires',
+    'Linking': '2. Couplers, Joiners & Jumpers',
+    'Corner Jumper': '2. Couplers, Joiners & Jumpers',
+    'Power Feed': '3. Power Feeds',
+    'Mounting': '4. Mounting Hardware',
+    'Controls / EM': '5. Controls & Emergency Backup'
+  };
+
+  let runs = [
+    { id: 1, label: 'R1', feet: 13, bendAfter: 'right90' }
+  ];
+  let corners = [];
+  let activeCornerIdx = null;
+  let lastCalc = null;
+
+  function syncCorners() {
+    const needed = Math.max(0, runs.length - 1);
+    while (corners.length < needed) corners.push('SCL-G2-EC6');
+    if (corners.length > needed) corners = corners.slice(0, needed);
+  }
+
+  function loadPreset(name) {
+    if (name === 'ex13') {
+      document.getElementById('outputMode').value = 'low';
+      runs = [{ id: 1, label: 'R1', feet: 13, bendAfter: 'right90' }];
+      corners = [];
+    } else if (name === 'lshape') {
+      document.getElementById('outputMode').value = 'high';
+      runs = [
+        { id: 1, label: 'R1', feet: 20, bendAfter: 'right90' },
+        { id: 2, label: 'R2', feet: 15, bendAfter: 'right90' }
+      ];
+      corners = ['SCL-G2-EC6'];
+    } else if (name === 'cove45') {
+      document.getElementById('outputMode').value = 'high';
+      runs = [
+        { id: 1, label: 'R1', feet: 12, bendAfter: 'right45' },
+        { id: 2, label: 'R2', feet: 8,  bendAfter: 'left45' },
+        { id: 3, label: 'R3', feet: 12, bendAfter: 'right90' }
+      ];
+      corners = ['SCL-G2-EC6', 'SCL-G2-EC6'];
+    } else if (name === 'split100') {
+      document.getElementById('outputMode').value = 'high';
+      runs = [{ id: 1, label: 'R1', feet: 100, bendAfter: 'right90' }];
+      corners = [];
+    }
+    closePopover();
+    renderRuns();
+    recalculate();
+  }
+
+  function addRun() {
+    const next = runs.length + 1;
+    runs.push({ id: Date.now(), label: 'R' + next, feet: 12, bendAfter: 'right90' });
+    syncCorners();
+    renderRuns();
+    recalculate();
+  }
+
+  function removeRun(idx) {
+    if (runs.length <= 1) return;
+    runs.splice(idx, 1);
+    runs.forEach((r, i) => r.label = 'R' + (i + 1));
+    syncCorners();
+    closePopover();
+    renderRuns();
+    recalculate();
+  }
+
+  function updateRunFeet(idx, val) {
+    const n = Math.max(1, parseInt(val || '1', 10));
+    runs[idx].feet = n;
+    recalculate();
+  }
+
+  function updateRunBend(idx, val) {
+    runs[idx].bendAfter = val;
+    recalculate();
+  }
+
+  function renderRuns() {
+    const container = document.getElementById('runsContainer');
+    container.innerHTML = runs.map((r, i) => {
+      const showBend = i < runs.length - 1;
+      return `
+        <div class="run-item">
+          <div class="run-badge">${r.label}</div>
+          <div style="font-size:12.5px;color:#475569;">Straight Run Length (ft)</div>
+          <input type="number" min="1" max="300" value="${r.feet}" oninput="updateRunFeet(${i}, this.value)" />
+          <button class="btn btn-danger btn-sm" style="padding:4px 7px;" onclick="removeRun(${i})" ${runs.length <= 1 ? 'disabled' : ''}>×</button>
+        </div>
+        ${showBend ? `
+          <div class="run-bend-row">
+            <label for="bend_${i}">Corner C${i + 1} Bend (R${i + 1} → R${i + 2})</label>
+            <select id="bend_${i}" onchange="updateRunBend(${i}, this.value)">
+              ${BEND_OPTIONS.map(b => `<option value="${b.value}" ${r.bendAfter === b.value ? 'selected' : ''}>${b.label}</option>`).join('')}
+            </select>
+          </div>
+        ` : ''}
+      `;
+    }).join('');
+  }
+
+  function renderCornersSidebar() {
+    const el = document.getElementById('cornersSidebar');
+    if (corners.length === 0) {
+      el.innerHTML = '<p style="font-size:12px;color:#64748B;">Add 2+ runs to configure corner jumpers or swap in the 1\'×1\' adjustable corner bar.</p>';
+      return;
+    }
+    el.innerHTML = corners.map((cId, i) => `
+      <div class="field">
+        <label>Corner C${i + 1} (R${i + 1} → R${i + 2})</label>
+        <select onchange="setCorner(${i}, this.value)">
+          ${CORNER_OPTIONS.map(o => `<option value="${o.id}" ${o.id === cId ? 'selected' : ''}>${o.label}</option>`).join('')}
+        </select>
+      </div>
+    `).join('');
+  }
+
+  function setCorner(idx, optionId) {
+    corners[idx] = optionId;
+    recalculate();
+  }
+
+  function openCornerPopover(idx) {
+    activeCornerIdx = idx;
+    const pop = document.getElementById('cornerPopover');
+    const sel = document.getElementById('popSelect');
+    document.getElementById('popTitle').textContent = `Corner C${idx + 1} (R${idx + 1} → R${idx + 2})`;
+    sel.innerHTML = CORNER_OPTIONS.map(o => `<option value="${o.id}" ${o.id === corners[idx] ? 'selected' : ''}>${o.label}</option>`).join('');
+    const opt = CORNER_OPTIONS.find(o => o.id === corners[idx]);
+    document.getElementById('popHint').textContent = opt.type === 'corner_bar'
+      ? 'Adjustable 1\'×1\' corner bar adds 12W / 1,500 lm (fixed output) and uses 2 couplers.'
+      : 'Jumper cable connects runs cleanly around a corner with 0W added.';
+    pop.style.display = 'block';
+  }
+
+  function updateCornerFromPopover() {
+    if (activeCornerIdx === null) return;
+    const val = document.getElementById('popSelect').value;
+    corners[activeCornerIdx] = val;
+    openCornerPopover(activeCornerIdx);
+    recalculate();
+  }
+
+  function closePopover() {
+    activeCornerIdx = null;
+    document.getElementById('cornerPopover').style.display = 'none';
+  }
+
+  function packRun(targetFeet, outputMode) {
+    const allow1ft = (outputMode === 'high');
+    const sizes = allow1ft ? [4, 3, 2, 1] : [4, 3, 2];
+    let remaining = targetFeet;
+    const bars = [];
+    let gapFeet = 0;
+    let skipped1ftWarning = false;
+
+    for (const s of sizes) {
+      while (remaining >= s) {
+        bars.push(s);
+        remaining -= s;
+      }
+    }
+    if (remaining > 0) {
+      gapFeet = remaining;
+      if (!allow1ft && remaining === 1) {
+        skipped1ftWarning = true;
+      }
+    }
+    return { bars, gapFeet, skipped1ftWarning };
+  }
+
+  function recalculate() {
+    syncCorners();
+    renderCornersSidebar();
+
+    const outputMode = document.getElementById('outputMode').value;
+    const cct = document.getElementById('cctMode').value;
+    const mountMode = document.getElementById('mountMode').value;
+    const feedType = document.getElementById('feedType').value;
+
+    const alerts = [];
+    const bom = {};
+    const addBom = (sku, desc, qty, cat, note = '') => {
+      if (qty <= 0) return;
+      if (!bom[sku]) bom[sku] = { sku, desc, qty: 0, cat, note };
+      bom[sku].qty += qty;
+    };
+
+    let totalTargetFeet = 0;
+    let totalCoveredFeet = 0;
+    let totalWatts = 0;
+    let totalLumens = 0;
+    let totalBars = 0;
+    let totalFeeds = 0;
+    let runResults = [];
+
+    let segFeet = 0;
+    let segBars = 0;
+    let anyHighOnlyWarning = false;
+    let anySplitWarning = false;
+    let anyFixedCornerWarning = false;
+
+    const startNewFeed = () => {
+      segFeet = 0;
+      segBars = 0;
+      totalFeeds++;
+      addBom(feedType, FEED_LABELS[feedType], 1, 'Power Feed', 'Max 96\' or bar-count limit');
+    };
+
+    startNewFeed();
+
+    runs.forEach((run, rIdx) => {
+      totalTargetFeet += run.feet;
+      const packed = packRun(run.feet, outputMode);
+      let runWatts = 0;
+      let runLumens = 0;
+      let runCovered = 0;
+      let runFeeds = (rIdx === 0 ? 1 : 0);
+      const barItems = [];
+
+      packed.bars.forEach((size, bIdx) => {
+        const spec = BAR_SPECS[size];
+        const nextFeet = segFeet + size;
+        const nextBars = segBars + 1;
+        const splitBefore = (segBars > 0) && (nextFeet > 96 || nextBars > spec.maxBars);
+
+        if (splitBefore) {
+          anySplitWarning = true;
+          startNewFeed();
+          runFeeds++;
+        }
+
+        segFeet += size;
+        segBars += 1;
+        runCovered += size;
+        totalCoveredFeet += size;
+        totalBars += 1;
+
+        const w = spec.watts[outputMode] !== undefined ? spec.watts[outputMode] : spec.watts.high;
+        const lm = spec.lumens[outputMode] !== undefined ? spec.lumens[outputMode] : spec.lumens.high;
+        runWatts += w;
+        runLumens += lm;
+        totalWatts += w;
+        totalLumens += lm;
+
+        addBom(spec.sku, spec.name, 1, 'Light Bar', `${size}' · ${w}W / ${lm.toLocaleString()} lm`);
+        if (bIdx > 0 && !splitBefore) {
+          addBom('SCL-G2-C', '5-Pin Push-Fit Coupler', 1, 'Linking');
+        }
+
+        barItems.push({ size, splitBefore, color: spec.color });
+      });
+
+      if (packed.skipped1ftWarning) {
+        anyHighOnlyWarning = true;
+        addBom('SCL-G2-EC12', '12" Extension / Jumper Cable (Substituted for 1\' gap)', 1, 'Linking', '1\' bar is High Output only');
+      }
+
+      let cornerObj = null;
+      if (rIdx < corners.length) {
+        const cId = corners[rIdx];
+        cornerObj = CORNER_OPTIONS.find(o => o.id === cId);
+        if (cornerObj.type === 'corner_bar') {
+          totalWatts += cornerObj.watts;
+          totalLumens += cornerObj.lumens;
+          totalCoveredFeet += 1;
+          totalBars += 1;
+          if (outputMode !== 'high') anyFixedCornerWarning = true;
+          addBom(cornerObj.sku, "1'×1' Adjustable Corner Light Bar (Fixed 12W)", 1, 'Corner Bar', 'Non-wattage selectable');
+          addBom('SCL-G2-C', '5-Pin Push-Fit Coupler', 2, 'Linking');
+        } else {
+          addBom(cornerObj.sku, cornerObj.label, 1, 'Corner Jumper');
+        }
+      }
+
+      const counts = {};
+      packed.bars.forEach(s => counts[s] = (counts[s] || 0) + 1);
+      const summaryStr = Object.keys(counts).sort((a, b) => b - a).map(s => `(${counts[s]}×) ${s}'`).join(' + ')
+        + (packed.skipped1ftWarning ? ' + 12" Jumper' : '');
+
+      runResults.push({
+        label: run.label,
+        target: run.feet,
+        bendAfter: run.bendAfter,
+        covered: runCovered,
+        gapFeet: packed.gapFeet,
+        skipped1ftWarning: packed.skipped1ftWarning,
+        summaryStr: summaryStr || 'No bars fit',
+        watts: runWatts,
+        lumens: runLumens,
+        feeds: runFeeds,
+        barItems,
+        cornerAfter: cornerObj
+      });
+    });
+
+    addBom('SCL-G2-CLIP SET', 'Flat Surface Mounting Clips (2 ct, included)', totalBars, 'Mounting', 'Ships with every bar');
+    if (mountMode === 'deg45') addBom('SCL-G2-45DEG', '45° Surface Mounting Clips (2 ct)', totalBars, 'Mounting');
+    if (mountMode === 'adj') addBom('SCL-G2-AD-BRACKET', '0°-180° Adjustable Surface Bracket (2 ct)', totalBars, 'Mounting');
+    if (mountMode === 'pendant') {
+      addBom('SCL-G2-SC6', 'Aircraft Cable for Pendant Mount (2 ct)', totalBars, 'Mounting');
+      addBom('SCL-G2-SP-BRACKET', 'Pendant Splicing Bracket', Math.max(1, totalBars - 1), 'Mounting');
+    }
+
+    if (anyHighOnlyWarning) {
+      alerts.push(`<div class="alert alert-amber"><strong>1' Light Bar Restriction:</strong> The 1' light bar (<code>SCL 1L8 G2 FSK</code>) is <strong>High Output (6W / 750 lm) only</strong> and cannot match your selected <strong>${outputMode.toUpperCase()}</strong> output setting. A <strong>12" jumper (SCL-G2-EC12)</strong> has been substituted to bridge the 1' gap — this run will not fit continuously with illuminated fixtures.</div>`);
+    }
+    if (anyFixedCornerWarning) {
+      alerts.push(`<div class="alert alert-blue"><strong>Fixed Output Corner:</strong> One or more <code>SCL AL L15 G2 FSK</code> adjustable corner bars are included. These are non-wattage selectable (fixed 12W / 1,500 lm) regardless of your run output mode.</div>`);
+    }
+    if (anySplitWarning) {
+      alerts.push(`<div class="alert alert-red"><strong>Multi-Power-Feed Split Applied:</strong> Run length exceeded the 96' max or bar-count series limit. The system automatically inserted an additional power feed (<code>${feedType}</code>) at the red split marker on the blueprint.</div>`);
+    }
+
+    document.getElementById('alertsArea').innerHTML = alerts.join('');
+
+    document.getElementById('kpiFeet').textContent = `${totalCoveredFeet}'`;
+    document.getElementById('kpiTargetFeet').textContent = `Target: ${totalTargetFeet}'`;
+    document.getElementById('kpiWatts').textContent = `${totalWatts.toFixed(1).replace(/\.0$/, '')} W`;
+    document.getElementById('kpiOutputLabel').textContent = `${outputMode.toUpperCase()} · ${cct}`;
+    document.getElementById('kpiLumens').textContent = `${totalLumens.toLocaleString()} lm`;
+    document.getElementById('kpiFeeds').textContent = `${totalFeeds}`;
+
+    document.getElementById('runTableBody').innerHTML = runResults.map(r => `
+      <tr>
+        <td><strong>${r.label}</strong></td>
+        <td class="num">${r.target}'</td>
+        <td>${r.summaryStr}</td>
+        <td class="num">${r.covered}'</td>
+        <td class="num">${r.skipped1ftWarning ? `<span class="tag tag-warn">1' Gap · Jumper</span>` : (r.gapFeet > 0 ? `<span class="tag tag-warn">${r.gapFeet}' gap</span>` : `<span class="tag tag-ok">Exact</span>`)}</td>
+        <td class="num">${r.watts.toFixed(1).replace(/\.0$/, '')} W</td>
+        <td class="num">${r.lumens.toLocaleString()} lm</td>
+        <td class="num">${r.feeds > 0 ? `<span class="tag ${r.feeds > 1 ? 'tag-split' : 'tag-blue'}">${r.feeds}</span>` : 'Linked'}</td>
+      </tr>
+    `).join('');
+
+    const bomList = Object.values(bom).sort((a, b) => {
+      const ia = BOM_CATEGORY_ORDER.indexOf(a.cat);
+      const ib = BOM_CATEGORY_ORDER.indexOf(b.cat);
+      if (ia !== ib) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+      return a.sku.localeCompare(b.sku);
+    });
+
+    let lastGroup = '';
+    const bomRowsHtml = bomList.map(b => {
+      const groupLabel = BOM_GROUP_HEADERS[b.cat] || b.cat;
+      let headerRow = '';
+      if (groupLabel !== lastGroup) {
+        lastGroup = groupLabel;
+        headerRow = `<tr class="bom-cat-row"><td colspan="4">${groupLabel}</td></tr>`;
+      }
+      return `${headerRow}
+        <tr>
+          <td class="num"><strong>${b.qty}</strong></td>
+          <td><code>${b.sku}</code></td>
+          <td>${b.desc}</td>
+          <td><span class="tag tag-blue">${b.cat}</span></td>
+        </tr>
+      `;
+    }).join('');
+    document.getElementById('bomTableBody').innerHTML = bomRowsHtml || '<tr><td colspan="4">No materials</td></tr>';
+
+    drawSvg(runResults);
+
+    lastCalc = { outputMode, cct, mountMode, feedType, totalTargetFeet, totalCoveredFeet, totalWatts, totalLumens, totalFeeds, runResults, bomList, alerts };
+  }
+
+  function drawSvg(runResults) {
+    const svg = document.getElementById('layoutSvg');
+    const W = 840, H = 380, padX = 76, padY = 64;
+
+    const rawSegments = [];
+    let headingDeg = 0;
+    let rx = 0, ry = 0;
+
+    runResults.forEach((run, rIdx) => {
+      const rad = (headingDeg * Math.PI) / 180;
+      const dx = Math.cos(rad);
+      const dy = Math.sin(rad);
+      const start = { x: rx, y: ry };
+      const effectiveLen = Math.max(run.target, run.covered, 2);
+      const end = { x: rx + dx * effectiveLen, y: ry + dy * effectiveLen };
+      rawSegments.push({ run, rIdx, start, end, dx, dy, headingDeg });
+
+      rx = end.x;
+      ry = end.y;
+
+      if (rIdx < runs.length - 1) {
+        const bendObj = BEND_OPTIONS.find(b => b.value === runs[rIdx].bendAfter) || BEND_OPTIONS[0];
+        headingDeg = (headingDeg + bendObj.deltaDeg + 360) % 360;
+        rx += Math.cos((headingDeg * Math.PI) / 180) * 1.1;
+        ry += Math.sin((headingDeg * Math.PI) / 180) * 1.1;
+      }
+    });
+
+    let minX = 0, maxX = 1, minY = 0, maxY = 1;
+    if (rawSegments.length > 0) {
+      minX = Math.min(...rawSegments.map(s => Math.min(s.start.x, s.end.x)));
+      maxX = Math.max(...rawSegments.map(s => Math.max(s.start.x, s.end.x)));
+      minY = Math.min(...rawSegments.map(s => Math.min(s.start.y, s.end.y)));
+      maxY = Math.max(...rawSegments.map(s => Math.max(s.start.y, s.end.y)));
+    }
+    const spanX = Math.max(maxX - minX, 1);
+    const spanY = Math.max(maxY - minY, 1);
+    const scale = runResults.length === 1
+      ? (W - padX * 2) / spanX
+      : Math.min((W - padX * 2) / spanX, (H - padY * 2) / spanY);
+
+    const toSvg = (px, py) => ({
+      x: padX + (px - minX) * scale,
+      y: (runResults.length === 1 ? H / 2 : padY + (py - minY) * scale)
+    });
+
+    let markup = '';
+
+    rawSegments.forEach((seg) => {
+      const { run, rIdx, start, end, dx, dy } = seg;
+      const pStart = toSvg(start.x, start.y);
+      let curX = pStart.x;
+      let curY = pStart.y;
+
+      if (rIdx === 0) {
+        markup += `<circle cx="${curX}" cy="${curY}" r="7" fill="#F87171" stroke="#fff" stroke-width="2" />`;
+        markup += `<text x="${curX}" y="${curY - 14}" fill="#FCA5A5" font-size="10" font-weight="700" text-anchor="middle">LINE IN</text>`;
+      }
+
+      run.barItems.forEach((bar) => {
+        const len = bar.size * scale;
+        const nx = curX + dx * len;
+        const ny = curY + dy * len;
+
+        if (bar.splitBefore) {
+          markup += `<circle cx="${curX}" cy="${curY}" r="7" fill="#F87171" stroke="#fff" stroke-width="2" />`;
+          markup += `<text x="${curX}" y="${curY - 14}" fill="#FCA5A5" font-size="10" font-weight="700" text-anchor="middle">SPLIT FEED</text>`;
+        }
+
+        markup += `<line x1="${curX}" y1="${curY}" x2="${nx}" y2="${ny}" stroke="${bar.color}" stroke-width="12" stroke-linecap="butt" />`;
+        markup += `<line x1="${nx}" y1="${ny}" x2="${nx}" y2="${ny}" stroke="#0F172A" stroke-width="2" />`;
+
+        if (len > 36) {
+          const mx = (curX + nx) / 2;
+          const my = (curY + ny) / 2 + 3.5;
+          markup += `<text x="${mx}" y="${my}" fill="#0B1F3A" font-size="10" font-weight="800" text-anchor="middle">${bar.size}'</text>`;
+        }
+        curX = nx;
+        curY = ny;
+      });
+
+      if (run.skipped1ftWarning) {
+        const gapLen = Math.max(22, 1 * scale);
+        const nx = curX + dx * gapLen;
+        const ny = curY + dy * gapLen;
+        markup += `<line x1="${curX}" y1="${curY}" x2="${nx}" y2="${ny}" stroke="#FBBF24" stroke-width="3.5" stroke-dasharray="6,4" />`;
+        markup += `<text x="${(curX + nx) / 2}" y="${(curY + ny) / 2 + 22}" fill="#FCD34D" font-size="10" font-weight="700" text-anchor="middle">12" Jumper (1' gap)</text>`;
+        curX = nx;
+        curY = ny;
+      }
+
+      const pEnd = toSvg(end.x, end.y);
+      const midX = (pStart.x + pEnd.x) / 2;
+      const midY = (pStart.y + pEnd.y) / 2;
+      const perpX = -dy * 22;
+      const perpY = dx * 22 + 4;
+      markup += `<text x="${midX + perpX}" y="${midY + perpY}" fill="#CBD5E1" font-size="11" font-weight="700" text-anchor="middle">${run.label}: ${run.target}' (${run.watts.toFixed(0)}W)</text>`;
+
+      if (rIdx < corners.length) {
+        const isCornerBar = run.cornerAfter && run.cornerAfter.type === 'corner_bar';
+        const fill = isCornerBar ? '#34D399' : '#0072CE';
+        const bendObj = BEND_OPTIONS.find(b => b.value === run.bendAfter) || BEND_OPTIONS[0];
+        markup += `<g class="corner-node" onclick="openCornerPopover(${rIdx})">
+          <circle cx="${pEnd.x}" cy="${pEnd.y}" r="13" fill="${fill}" stroke="#fff" stroke-width="2" />
+          <text x="${pEnd.x}" y="${pEnd.y + 4}" fill="#fff" font-size="10" font-weight="800" text-anchor="middle">C${rIdx + 1}</text>
+        </g>`;
+        markup += `<text x="${pEnd.x}" y="${pEnd.y - 18}" fill="#93C5FD" font-size="9.5" font-weight="700" text-anchor="middle">${bendObj.label}</text>`;
+      }
+    });
+
+    svg.innerHTML = markup;
+  }
+
+  function exportCSV() {
+    if (!lastCalc) return;
+    const rows = [['Group', 'Qty', 'Catalog Number', 'Description', 'Category', 'Notes']];
+    lastCalc.bomList.forEach(b => rows.push([BOM_GROUP_HEADERS[b.cat] || b.cat, b.qty, b.sku, b.desc, b.cat, b.note || '']));
+    const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `SCL-G2-BOM-${(document.getElementById('projName').value || 'project').replace(/[^a-z0-9]/gi, '_')}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  function printSpecSheet() {
+    if (!lastCalc) return;
+    const proj = document.getElementById('projName').value || 'Untitled Project';
+    const today = new Date().toLocaleDateString();
+
+    document.getElementById('printMeta').innerHTML = `
+      <div><strong>Project:</strong> ${proj}</div>
+      <div><strong>Output / CCT:</strong> ${lastCalc.outputMode.toUpperCase()} · ${lastCalc.cct}</div>
+      <div><strong>Date:</strong> ${today}</div>
+    `;
+
+    document.getElementById('printKpiTable').innerHTML = `
+      <tr>
+        <td><strong>Total Illuminated:</strong> ${lastCalc.totalCoveredFeet}' (Target: ${lastCalc.totalTargetFeet}')</td>
+        <td><strong>Total Wattage:</strong> ${lastCalc.totalWatts.toFixed(1).replace(/\.0$/, '')} W</td>
+        <td><strong>Total Lumens:</strong> ${lastCalc.totalLumens.toLocaleString()} lm</td>
+        <td><strong>Power Feeds Req.:</strong> ${lastCalc.totalFeeds}</td>
+      </tr>
+    `;
+
+    document.getElementById('printAlerts').innerHTML = lastCalc.alerts.join('');
+    document.getElementById('printSvgWrap').innerHTML = document.getElementById('layoutSvg').outerHTML;
+
+    document.getElementById('printRunBody').innerHTML = lastCalc.runResults.map(r => `
+      <tr>
+        <td><strong>${r.label}</strong></td>
+        <td class="num">${r.target}'</td>
+        <td>${r.summaryStr}</td>
+        <td class="num">${r.covered}'</td>
+        <td class="num">${r.watts.toFixed(1).replace(/\.0$/, '')} W</td>
+        <td class="num">${r.lumens.toLocaleString()} lm</td>
+        <td class="num">${r.feeds || 'Linked'}</td>
+      </tr>
+    `).join('');
+
+    let lastPrintGroup = '';
+    document.getElementById('printBomBody').innerHTML = lastCalc.bomList.map(b => {
+      const groupLabel = BOM_GROUP_HEADERS[b.cat] || b.cat;
+      let headerRow = '';
+      if (groupLabel !== lastPrintGroup) {
+        lastPrintGroup = groupLabel;
+        headerRow = `<tr class="bom-cat-row"><td colspan="4">${groupLabel}</td></tr>`;
+      }
+      return `${headerRow}
+        <tr>
+          <td class="num"><strong>${b.qty}</strong></td>
+          <td><code>${b.sku}</code></td>
+          <td>${b.desc}</td>
+          <td>${b.note || b.cat}</td>
+        </tr>
+      `;
+    }).join('');
+
+    window.print();
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    populateSlgSunbursts();
+    renderRuns();
+    recalculate();
+  });
+</script>
+</body>
+</html>
